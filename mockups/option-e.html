@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option E — Corporate / Professional · Jandel L. Escalera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){var t;try{t=localStorage.getItem('m-theme')}catch(e){}
+document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();
+</script>
+<style>
+:root{
+  --bg:#f3f5f8; --surface:#fff; --ink:#14213d; --muted:#51607a; --line:#dbe1ea; --brand:#0b4f8a; --brand-ink:#fff; --soft:#e7f0f9; --ok:#12805c;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif; --r:10px;
+}
+[data-theme=dark]{--bg:#0e1522;--surface:#151e2f;--ink:#e9eef7;--muted:#a1aec5;--line:#27344b;--brand:#6db3f2;--brand-ink:#0b1626;--soft:#1a2a42;--ok:#4cc79b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--sans);transition:background .3s}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--brand);color:var(--brand-ink);padding:.5rem 1rem;z-index:99}
+.wrap{max-width:70rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
+
+/* top bar */
+.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;align-items:center;gap:1rem;justify-content:space-between;min-height:3.8rem;flex-wrap:wrap;padding-block:.4rem}
+@media(max-width:700px){.top{position:static}}
+.id{font-weight:700;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:.6rem}
+.id b{display:grid;place-items:center;width:2rem;height:2rem;border-radius:6px;background:var(--brand);color:var(--brand-ink);font-size:.85rem}
+nav{display:flex;gap:.2rem;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-size:.9rem;font-weight:500;padding:.35rem .7rem;border-radius:6px}
+nav a:hover{background:var(--soft);color:var(--brand)}
+.tools{display:flex;gap:.5rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;border-radius:8px;font:600 .9rem var(--sans);text-decoration:none;border:1px solid var(--brand);color:var(--brand);background:transparent;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn.p{background:var(--brand);color:var(--brand-ink)}
+.btn.p:hover{filter:brightness(1.1)}
+.btn.dis{border-color:var(--line);color:var(--muted);cursor:not-allowed}
+.btn.sm{padding:.35rem .8rem;font-size:.8rem}
+
+/* hero */
+.hero{padding-block:clamp(2rem,6vw,4rem)}
+.hero-grid{display:grid;gap:1.5rem}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.6fr 1fr;gap:2rem;align-items:stretch}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.2rem,3vw,2rem)}
+.status{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:600;color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);padding:.25rem .75rem;border-radius:99px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+h1{font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.08;letter-spacing:-.02em;margin:1rem 0 .3rem}
+.title{font-size:1.2rem;color:var(--brand);font-weight:600}
+.lead{color:var(--muted);margin-top:1rem;max-width:38rem}
+.hero .btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.profile{display:flex;flex-direction:column;gap:1rem}
+.profile .ph{display:flex;gap:1rem;align-items:center}
+.profile img{width:96px;height:96px;border-radius:12px;object-fit:cover;object-position:top;border:1px solid var(--line)}
+.profile h2{font-size:1.1rem}
+.profile .sub{color:var(--muted);font-size:.9rem}
+dl.kv{display:grid;gap:.1rem}
+.kv>div{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-top:1px solid var(--line);font-size:.9rem}
+.kv dt{color:var(--muted);flex:none}.kv dd{margin:0;text-align:right}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:1.5rem}
+@media(min-width:760px){.metrics{grid-template-columns:repeat(4,1fr)}}
+.metrics div{background:var(--surface);padding:1rem 1.2rem}
+.metrics b{display:block;font-size:1.6rem;color:var(--brand);line-height:1.2}
+.metrics span{font-size:.82rem;color:var(--muted)}
+
+/* sections */
+section.sec{padding-block:clamp(2rem,5vw,3.2rem);border-top:1px solid var(--line)}
+.sec-head{margin-bottom:1.5rem}
+.sec-head h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin-top:.3rem;max-width:40rem}
+.about{display:grid;gap:1.5rem}
+@media(min-width:900px){.about{grid-template-columns:1.4fr 1fr}}
+.about p{color:var(--muted)}.about p+p{margin-top:.9rem}
+.about p.hl{color:var(--ink);font-size:1.15rem;font-weight:500}
+.focus{display:grid;gap:.8rem}
+.focus div{display:flex;gap:.8rem;align-items:flex-start}
+.focus i{flex:none;width:1.7rem;height:1.7rem;border-radius:6px;background:var(--soft);color:var(--brand);font:700 .8rem var(--sans);display:grid;place-items:center;font-style:normal}
+.focus b{display:block;font-size:.95rem}.focus span{font-size:.85rem;color:var(--muted)}
+
+/* skills matrix */
+.matrix{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.mrow{display:grid;gap:.4rem 1.5rem;padding:1rem 1.3rem;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}
+@media(min-width:760px){.mrow{grid-template-columns:14rem 1fr}}
+.mrow h3{font-size:.95rem;font-weight:600}
+.mrow h3 small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0}
+.chips li{background:var(--soft);color:var(--ink);border-radius:6px;padding:.15rem .65rem;font-size:.85rem}
+
+/* projects */
+.cases{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,31rem),1fr))}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem;display:flex;flex-direction:column;gap:.9rem;border-top:4px solid var(--brand)}
+.case header{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
+.case h3{font-size:1.3rem;line-height:1.2}
+.case h3 small{display:block;color:var(--muted);font-weight:400;font-size:.9rem;margin-top:.2rem}
+.badge{font-size:.72rem;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:.1rem .65rem;color:var(--muted);white-space:nowrap}
+.case dl{display:grid;gap:.5rem;font-size:.9rem}
+.case dl div{display:grid;gap:.1rem 1rem}
+@media(min-width:480px){.case dl div{grid-template-columns:7rem 1fr}}
+.case dt{color:var(--muted);font-weight:500}.case dd{margin:0}
+
+/* experience */
+.tlr{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.er{display:grid;gap:.5rem 2rem;padding:1.3rem 1.5rem;border-top:1px solid var(--line)}
+.er:first-child{border-top:0}
+@media(min-width:760px){.er{grid-template-columns:12rem 1fr}}
+.er .d{font-weight:600;color:var(--brand);font-size:.9rem}
+.er .d small{display:block;font-weight:400;color:var(--muted)}
+.er h3{font-size:1.1rem}
+.er .co{color:var(--muted);margin-bottom:.5rem}
+.er ul{padding-left:1.1rem;font-size:.93rem;color:var(--muted)}
+.er li+li{margin-top:.2rem}
+
+/* contact */
+.contact{background:var(--brand);color:var(--brand-ink);border-radius:14px;padding:clamp(1.5rem,5vw,3rem);display:grid;gap:1.5rem}
+@media(min-width:900px){.contact{grid-template-columns:1.2fr 1fr;align-items:center}}
+.contact h2{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15}
+.contact p{opacity:.9;margin-top:.6rem}
+.contact ul{list-style:none;padding:0;display:grid;gap:.5rem}
+.contact li a,.contact li span{display:flex;justify-content:space-between;gap:1rem;background:rgba(255,255,255,.12);color:inherit;border-radius:8px;padding:.7rem 1rem;text-decoration:none;font-size:.95rem;overflow-wrap:anywhere}
+.contact li a:hover{background:rgba(255,255,255,.22)}
+.contact li b{font-weight:500;opacity:.8;flex:none}
+.contact :focus-visible{outline-color:var(--brand-ink)}
+footer{padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap">
+  <a class="id" href="#top"><b>JE</b>Jandel L. Escalera</a>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <div class="tools"><button class="btn sm" id="theme" type="button" aria-label="Toggle light and dark mode">Light / Dark</button></div>
+</div></div>
+
+<main id="main">
+  <section class="hero" id="top"><div class="wrap">
+    <div class="hero-grid">
+      <div class="panel">
+        <span class="status"><i></i>Currently employed · open to conversations</span>
+        <h1>Jandel L. Escalera</h1>
+        <p class="title">Software Engineer — .NET Full-Stack</p>
+        <p class="lead">Full-stack .NET engineer specializing in enterprise web applications, REST APIs, database-driven systems, and cross-platform mobile development. Software Engineer at ITDC Systems Development since May 2025.</p>
+        <div class="btns">
+          <a class="btn p" href="#contact">Contact me</a>
+          <a class="btn" href="#work">View projects</a>
+          <a class="btn dis" href="#" aria-disabled="true">Résumé (PDF) — coming soon</a>
+        </div>
+      </div>
+      <aside class="panel profile" aria-label="Profile summary">
+        <div class="ph"><img src="../img/user.jpg" alt="Portrait of Jandel L. Escalera" width="96" height="96"><div><h2>Jandel L. Escalera</h2><p class="sub">Calapan City, Philippines · <span id="clock">--:--</span> PHT</p></div></div>
+        <dl class="kv">
+          <div><dt>Current role</dt><dd>Software Engineer, ITDC</dd></div>
+          <div><dt>Education</dt><dd>BSIT, Mindoro State Univ.</dd></div>
+          <div><dt>Certification</dt><dd>TESDA Java NCIII</dd></div>
+          <div><dt>Languages</dt><dd>Filipino · English</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="metrics" role="list">
+      <div role="listitem"><b>.NET</b><span>ASP.NET Core · MAUI · EF Core</span></div>
+      <div role="listitem"><b>4</b><span>Featured systems</span></div>
+      <div role="listitem"><b>2</b><span>Databases: SQL Server, MySQL</span></div>
+      <div role="listitem"><b>2025</b><span>Full-time since May</span></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="about"><div class="wrap">
+    <div class="sec-head"><h2>About</h2></div>
+    <div class="about">
+      <div>
+        <p class="hl">I build reliable, maintainable software that solves practical problems, simplifies everyday workflows, and helps people get things done.</p>
+        <p>I'm a .NET full-stack developer working across the stack — backend services with ASP.NET Core, web interfaces, database-driven applications with SQL Server and MySQL, and cross-platform mobile experiences with .NET MAUI.</p>
+        <p>My work spans business applications, workflow management systems, public service platforms, and mobile solutions, including incident reporting and emergency response, citizen services, information management and organizational operations. I prioritize reliability, intuitive interfaces, and systems that remain maintainable as needs evolve.</p>
+        <p>I graduated with a BS in Information Technology from Mindoro State University (2021–2025) and joined ITDC Systems Development full-time after completing my internship there.</p>
+      </div>
+      <div class="focus panel" aria-label="Where the work lands">
+        <div><i>A</i><p><b>Business &amp; workflow systems</b><span>Streamline operations and automate processes.</span></p></div>
+        <div><i>B</i><p><b>Public service platforms</b><span>Portals simplifying transactions, requests and citizen engagement.</span></p></div>
+        <div><i>C</i><p><b>Backend &amp; API development</b><span>Server-side systems, REST APIs and database integrations.</span></p></div>
+        <div><i>D</i><p><b>Cross-platform applications</b><span>Web-connected mobile apps across devices.</span></p></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="skills"><div class="wrap">
+    <div class="sec-head"><h2>Skills</h2><p>Technical inventory grouped by discipline.</p></div>
+    <div class="matrix">
+      <div class="mrow"><h3>Programming languages<small>6 skills</small></h3><ul class="chips"><li>C#</li><li>JavaScript</li><li>PHP</li><li>Java</li><li>Python</li><li>SQL</li></ul></div>
+      <div class="mrow"><h3>Frameworks &amp; technologies<small>10 skills</small></h3><ul class="chips"><li>ASP.NET Core MVC</li><li>ASP.NET Core Web API</li><li>.NET MAUI</li><li>CodeIgniter</li><li>Entity Framework Core</li><li>RESTful APIs</li><li>Bootstrap</li><li>jQuery</li><li>HTML5</li><li>CSS3</li></ul></div>
+      <div class="mrow"><h3>Database management<small>2 skills</small></h3><ul class="chips"><li>Microsoft SQL Server</li><li>MySQL</li></ul></div>
+      <div class="mrow"><h3>Tools &amp; platforms<small>8 skills</small></h3><ul class="chips"><li>Git</li><li>GitHub</li><li>Visual Studio</li><li>VS Code</li><li>Postman</li><li>SSMS</li><li>MySQL Workbench</li><li>Swagger</li></ul></div>
+      <div class="mrow"><h3>Engineering practice<small>8 skills</small></h3><ul class="chips"><li>MVC architecture</li><li>LINQ</li><li>Dependency injection</li><li>Authentication &amp; authorization</li><li>QA testing</li><li>Debugging</li><li>Deployment</li><li>Agile development</li></ul></div>
+      <div class="mrow"><h3>Technical range<small>6 areas</small></h3><ul class="chips"><li>Backend</li><li>Mobile</li><li>Data</li><li>Frontend</li><li>Delivery</li><li>QA &amp; performance</li></ul></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="work"><div class="wrap">
+    <div class="sec-head"><h2>Selected projects</h2><p>Internship, personal and capstone work.</p></div>
+    <div class="cases">
+      <article class="case"><header><h3>IMS<small>Incident Management System</small></h3><span class="badge">ITDC · Internship</span></header>
+        <p>Web-based platform handling incident reports through a structured reporting, assignment and resolution workflow.</p>
+        <dl><div><dt>Key features</dt><dd>Role-based access (admin, moderator, user) · department-based assignment · real-time SignalR notifications · reporting &amp; PDF generation · activity logging</dd></div><div><dt>Stack</dt><dd>ASP.NET Core 9 MVC, C#, EF Core, SQL Server, SignalR, Bootstrap, Razor</dd></div></dl></article>
+      <article class="case"><header><h3>LoanTayo<small>Loan Management System</small></h3><span class="badge">Personal</span></header>
+        <p>Full-stack system for loan processing, payment tracking, interest calculation and financial reporting.</p>
+        <dl><div><dt>Key features</dt><dd>Loan application &amp; approval · interest calculation · payment tracking · role-based access · reports &amp; analytics</dd></div><div><dt>Stack</dt><dd>ASP.NET Core 8 MVC, C#, MySQL</dd></div></dl></article>
+      <article class="case"><header><h3>SaveTrack<small>Savings Tracker</small></h3><span class="badge">Personal</span></header>
+        <p>Savings app for wallets, goals, milestone progress and transaction history with secure authentication and an audit trail.</p>
+        <dl><div><dt>Key features</dt><dd>Wallet CRUD · deposits &amp; withdrawals · goal-based savings · milestone tracking (25–100%) · audit trail · soft delete</dd></div><div><dt>Stack</dt><dd>ASP.NET Core 10 MVC, EF Core, SQL Server, ASP.NET Identity, Serilog</dd></div></dl></article>
+      <article class="case"><header><h3>eLIFESURE Mimaropa<small>Insurance &amp; emergency assistance</small></h3><span class="badge">Capstone</span></header>
+        <p>Regional insurance and emergency assistance platform with user management, reporting and information management.</p>
+        <dl><div><dt>Key features</dt><dd>Insurance management · emergency assistance · user management · reporting</dd></div><div><dt>Stack</dt><dd>PHP CodeIgniter, MySQL</dd></div></dl></article>
+    </div>
+  </div></section>
+
+  <section class="sec" id="experience"><div class="wrap">
+    <div class="sec-head"><h2>Experience &amp; education</h2></div>
+    <div class="tlr">
+      <article class="er"><div class="d">May 2025 — Present<small>Full-time</small></div><div><h3>Software Engineer</h3><p class="co">ITDC Systems Development</p>
+        <ul><li>Develop and maintain web and mobile applications with full-stack features.</li><li>Build cross-platform .NET MAUI applications integrated with ASP.NET backends via Web API.</li><li>Implement new features, fix bugs and optimize performance for client projects.</li><li>Support deployed systems with client demonstrations, training and rollouts.</li><li>Collaborate on system design, project planning and QA testing.</li></ul></div></article>
+      <article class="er"><div class="d">2024 — Present<small>Project-based</small></div><div><h3>Freelance Software Developer</h3><p class="co">Self-Employed</p>
+        <ul><li>Develop full-stack web applications using ASP.NET Core MVC, C#, SQL Server/MySQL and JavaScript.</li><li>Design RESTful APIs, database structures, authentication and role-based access control.</li><li>Handle frontend development, debugging, testing and deployment support.</li></ul></div></article>
+      <article class="er"><div class="d">Feb — May 2025<small>3-month internship</small></div><div><h3>Full-Stack Developer Intern</h3><p class="co">ITDC Systems Development</p>
+        <ul><li>Developed an Incident Management System using ASP.NET Core MVC, CSS/Bootstrap and SSMS.</li><li>Performed QA testing on real-world projects and assisted in debugging.</li><li>Received an employment offer and transitioned to full-time.</li></ul></div></article>
+      <article class="er"><div class="d">2021 — 2025<small>Education</small></div><div><h3>BS Information Technology</h3><p class="co">Mindoro State University</p>
+        <ul><li>Foundation in software development and system architecture. Capstone: eLIFESURE Mimaropa.</li><li>Certifications: TESDA Programming Java NCIII (Nov 2024); TESDA TWSP Certificate of Completion.</li></ul></div></article>
+    </div>
+  </div></section>
+
+  <section class="sec" id="contact"><div class="wrap">
+    <div class="contact">
+      <div><h2>Let's build something that holds.</h2><p>Open to conversations about enterprise development, LGU digital solutions, and cross-platform application projects.</p></div>
+      <ul>
+        <li><a href="mailto:jandeleido@gmail.com"><b>Email</b>jandeleido@gmail.com</a></li>
+        <li><a href="tel:+639945428697"><b>Phone</b>+63 994 542 8697</a></li>
+        <li><a href="https://www.linkedin.com/in/jandel-l-escalera-445440364" target="_blank" rel="noopener"><b>LinkedIn</b>Connect ↗</a></li>
+        <li><a href="https://github.com/Jandelocks" target="_blank" rel="noopener"><b>GitHub</b>Jandelocks ↗</a></li>
+        <li><a href="https://www.facebook.com/jandel.escalera.5" target="_blank" rel="noopener"><b>Facebook</b>Message ↗</a></li>
+        <li><span><b>Résumé</b>Coming soon</span></li>
+      </ul>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Jandel L. Escalera</span><span>Calapan City, Oriental Mindoro, Philippines</span></div></footer>
+<script>
+document.getElementById('theme').onclick=function(){var d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('m-theme',n)}catch(e){}};
+document.getElementById('yr').textContent=new Date().getFullYear();
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Manila',hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,30000);
+</script>
+</body>
+</html>

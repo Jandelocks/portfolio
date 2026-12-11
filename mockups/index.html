@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio redesign — mockups</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f4f2;--ink:#161616;--muted:#555;--card:#fff;--line:#d8d8d4}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--ink:#f1f1ee;--muted:#a6a6a0;--card:#1c1c1c;--line:#333}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;padding:clamp(1.2rem,5vw,3.5rem);max-width:78rem;margin:auto}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em}
+p.sub{color:var(--muted);margin:.5rem 0 2rem;max-width:40rem}
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+a.card{display:flex;flex-direction:column;gap:.5rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:var(--ink);outline:none}
+.sw{display:flex;gap:6px;margin-bottom:.4rem}.sw i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line)}
+h2{font-size:1.25rem}
+.f{font-size:.82rem;color:var(--muted)}
+.go{margin-top:auto;padding-top:.6rem;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Portfolio redesign — 6 directions</h1>
+<p class="sub">Same real content, three different concepts. Each supports light and dark mode (toggle in the header; it follows your system setting by default). Open each at mobile and desktop widths to compare.</p>
+<div class="grid">
+  <a class="card" href="option-a.html">
+    <div class="sw"><i style="background:#f6f3ee"></i><i style="background:#1a1816"></i><i style="background:#a63d1f"></i></div>
+    <h2>A — Minimal &amp; editorial</h2>
+    <p>Whitespace, serif display type, hairline rules, projects as an expandable index.</p>
+    <p class="f">Fraunces + Inter · light default</p><span class="go">Open →</span>
+  </a>
+  <a class="card" href="option-b.html">
+    <div class="sw"><i style="background:#07080d"></i><i style="background:#b6ff3b"></i><i style="background:#7b5cff"></i></div>
+    <h2>B — Bold &amp; modern</h2>
+    <p>Dark hero, giant gradient name, glow, marquee, spotlight project cards, scroll reveals.</p>
+    <p class="f">Space Grotesk + JetBrains Mono · dark default</p><span class="go">Open →</span>
+  </a>
+  <a class="card" href="option-c.html">
+    <div class="sw"><i style="background:#ffd95e"></i><i style="background:#ff7a59"></i><i style="background:#9be8c8"></i><i style="background:#cdbdff"></i></div>
+    <h2>C — Creative bento</h2>
+    <p>Colourful tile grid with chunky borders, sticker-style chips, live clock, playful hovers.</p>
+    <p class="f">Bricolage Grotesque + DM Mono · light default</p><span class="go">Open →</span>
+  </a>
+  <a class="card" href="option-d.html">
+    <div class="sw"><i style="background:#0d1117"></i><i style="background:#56d364"></i><i style="background:#79c0ff"></i><i style="background:#d2a8ff"></i></div>
+    <h2>D — Terminal / developer</h2>
+    <p>Editor-style windows with an explorer sidebar, a git-log experience timeline and JSON-style skills.</p>
+    <p class="f">JetBrains Mono · dark default</p><span class="go">Open →</span>
+  </a>
+  <a class="card" href="option-e.html">
+    <div class="sw"><i style="background:#f3f5f8"></i><i style="background:#0b4f8a"></i><i style="background:#14213d"></i></div>
+    <h2>E — Corporate / professional</h2>
+    <p>Structured and recruiter-friendly: profile card, key figures, skills matrix, case-study cards, résumé call-to-action.</p>
+    <p class="f">IBM Plex Sans · light default</p><span class="go">Open →</span>
+  </a>
+  <a class="card" href="option-f.html">
+    <div class="sw"><i style="background:#ffb8d2"></i><i style="background:#b9a6ff"></i><i style="background:#9ad7ff"></i><i style="background:#7a4dff"></i></div>
+    <h2>F — Glassmorphism / gradient</h2>
+    <p>Drifting gradient background, frosted-glass cards, floating pill nav, swipeable project rail.</p>
+    <p class="f">Plus Jakarta Sans + Instrument Serif · follows system</p><span class="go">Open →</span>
+  </a>
+</div>
+</body>
+</html>
