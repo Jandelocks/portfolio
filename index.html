@@ -1,533 +1,494 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jandel L. Escalera — .NET Full-Stack Developer</title>
+    <title>Jandel L. Escalera — Backend-Focused .NET Developer</title>
     <meta name="description"
-        content="Jandel L. Escalera is a .NET full-stack developer in Calapan City, Philippines, building enterprise web platforms, LGU digital services, and cross-platform .NET MAUI apps.">
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#fff3dc">
+        content="Jandel L. Escalera is a backend-focused .NET developer with full-stack experience, building ASP.NET Core, Entity Framework Core and SQL Server systems and .NET MAUI apps. Based in Calapan City, Philippines.">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#0b0f12">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Jandel L. Escalera — Backend-Focused .NET Developer">
+    <meta property="og:description"
+        content="ASP.NET Core, EF Core, SQL Server and .NET MAUI. Backend-focused, full-stack capable.">
+    <meta property="og:image" content="img/user-800.jpg">
 
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="img/icon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
     <script>
-        /* Set the theme before first paint: saved choice, else the system preference. */
+        /* Set the theme before first paint: saved choice, otherwise dark. */
         (function () {
             var t;
             try { t = localStorage.getItem('theme'); } catch (e) { }
-            if (t !== 'light' && t !== 'dark') {
-                t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            }
-            document.documentElement.setAttribute('data-theme', t);
+            document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
         })();
     </script>
+
+    <!-- Tailwind CSS (Play CDN build). Colours come from CSS variables in style.css so both themes share one set of utilities. -->
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: 'rgb(var(--bg) / <alpha-value>)',
+                        surface: 'rgb(var(--surface) / <alpha-value>)',
+                        line: 'rgb(var(--line) / <alpha-value>)',
+                        ink: 'rgb(var(--ink) / <alpha-value>)',
+                        muted: 'rgb(var(--muted) / <alpha-value>)',
+                        accent: 'rgb(var(--accent) / <alpha-value>)',
+                        'accent-ink': 'rgb(var(--accent-ink) / <alpha-value>)'
+                    },
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <style type="text/tailwindcss">
+        @layer components {
+            .btn {
+                @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-line px-4 text-[0.9375rem] font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent;
+            }
+            .btn-primary {
+                @apply border-accent bg-accent text-accent-ink hover:bg-accent/90 hover:text-accent-ink;
+            }
+            .tag {
+                @apply inline-block rounded border border-line px-2 py-0.5 text-[0.8125rem] leading-6 text-muted;
+            }
+            .badge {
+                @apply inline-block rounded-full border border-accent/50 px-2.5 py-0.5 text-xs font-medium text-accent;
+            }
+            .h2 {
+                @apply text-2xl font-semibold tracking-tight text-ink sm:text-3xl;
+            }
+        }
+    </style>
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body id="top">
+<body id="top" class="bg-bg font-sans text-[1.0625rem] leading-relaxed text-ink antialiased">
+
+    <!-- Icon sprite: authored SVG, one stroke weight -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    </svg>
+
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="page">
-        <header class="site-bar">
-            <a class="brand" href="#top" aria-label="Jandel L. Escalera — back to top">
-                <img src="img/je-mark.png" alt="" width="34" height="34" decoding="async">
+    <!-- ============ HEADER ============ -->
+    <header class="site-header sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur">
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+            <a href="#top" class="flex items-center gap-3 font-semibold tracking-tight" aria-label="Jandel L. Escalera, back to top">
+                <img src="img/je-mark.png" alt="" width="32" height="32" class="h-8 w-8 rounded" decoding="async">
                 <span>Jandel Escalera</span>
             </a>
-            <nav class="site-nav" aria-label="Sections">
-                <a class="pill" href="#profile">Profile</a>
-                <a class="pill" href="#skills">Skills</a>
-                <a class="pill" href="#work">Work</a>
-                <a class="pill" href="#experience">Experience</a>
-                <a class="pill" href="#contact">Contact</a>
-                <button class="pill" id="theme-toggle" type="button" aria-label="Switch to dark theme">◐ Theme</button>
+
+            <nav id="site-nav" class="hidden items-center gap-1 md:flex" aria-label="Sections">
+                <a class="nav-link" href="#skills">Skills</a>
+                <a class="nav-link" href="#projects">Projects</a>
+                <a class="nav-link" href="#experience">Experience</a>
+                <a class="nav-link" href="#contact">Contact</a>
             </nav>
-        </header>
 
-        <main id="main">
-            <div class="bento">
+            <div class="flex items-center gap-2">
+                <a class="btn btn-primary hidden sm:inline-flex" href="Resume.pdf" download="Jandel_Escalera_Resume.pdf">
+                    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Resume
+                </a>
+                <button id="theme-toggle" type="button" class="btn !px-0 w-11" aria-label="Switch to light theme">
+                    <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+                    <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                </button>
+                <button id="menu-toggle" type="button" class="btn !px-0 w-11 md:hidden" aria-label="Open menu"
+                    aria-expanded="false" aria-controls="mobile-nav">
+                    <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+                    <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+                </button>
+            </div>
+        </div>
+        <nav id="mobile-nav" class="hidden border-t border-line bg-bg md:hidden" aria-label="Sections (mobile)">
+            <div class="mx-auto flex max-w-6xl flex-col px-5 py-2 sm:px-8">
+                <a class="mobile-link" href="#skills">Skills</a>
+                <a class="mobile-link" href="#projects">Projects</a>
+                <a class="mobile-link" href="#experience">Experience</a>
+                <a class="mobile-link" href="#contact">Contact</a>
+                <a class="mobile-link text-accent" href="Resume.pdf" download="Jandel_Escalera_Resume.pdf">Download resume (PDF)</a>
+            </div>
+        </nav>
+    </header>
 
-                <!-- ============ HERO ============ -->
-                <section class="tile tile--butter hero a-hero" aria-labelledby="hero-title">
-                    <p class="live">Software Engineer · Calapan City, PH · <span data-clock>--:--</span>&nbsp;PHT</p>
-                    <div>
-                        <h1 class="hero__name" id="hero-title">Jandel L. <mark>Escalera</mark></h1>
-                        <p class="hero__role" style="margin-top:var(--space-4)">Currently Software Engineer at ITDC
-                            Systems Development · May 2025 — present</p>
+    <main id="main">
+
+        <!-- ============ HERO ============ -->
+        <section class="mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-8 sm:pt-20 lg:pb-24" aria-labelledby="hero-title">
+            <div class="grid items-start gap-12 lg:grid-cols-12">
+                <div class="lg:col-span-8">
+                    <p class="hero-in font-mono text-sm text-muted" style="--d:0ms">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        Software Engineer, ITDC Systems Development · Calapan City, PH · <span data-clock>--:--</span>&nbsp;PHT
+                    </p>
+                    <h1 id="hero-title" class="hero-in mt-6 text-[clamp(2.75rem,8vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.035em]" style="--d:80ms">
+                        Jandel L.<br>Escalera
+                    </h1>
+                    <p class="hero-in mt-6 text-xl font-medium text-accent sm:text-2xl" style="--d:160ms">
+                        Backend-focused .NET Developer with full-stack experience
+                    </p>
+                    <p class="hero-in mt-6 max-w-[62ch] text-muted" style="--d:240ms">
+                        I build the parts of a system that have to be right: ASP.NET Core services, Entity Framework Core data models on SQL Server, REST APIs, authentication, reporting and the .NET MAUI apps that consume them. Payroll, point-of-sale, citizen-service and emergency-response platforms for government and private-sector clients.
+                    </p>
+                    <div class="hero-in mt-9 flex flex-wrap gap-3" style="--d:320ms">
+                        <a class="btn btn-primary" href="Resume.pdf" download="Jandel_Escalera_Resume.pdf">
+                            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download Resume
+                        </a>
+                        <a class="btn" href="#projects">
+                            <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>View projects
+                        </a>
+                        <a class="btn" href="#contact">Get in touch</a>
                     </div>
-                    <p class="hero__lede">Full-stack .NET engineer specializing in enterprise web applications, REST
-                        APIs, database-driven systems, and cross-platform mobile development.</p>
-                    <ul class="chips chips--sm" aria-label="Core stack">
-                        <li class="chip">ASP.NET Core</li>
-                        <li class="chip">C#</li>
-                        <li class="chip">EF Core</li>
-                        <li class="chip">.NET MAUI</li>
-                        <li class="chip">PHP</li>
-                        <li class="chip">SQL Server</li>
-                        <li class="chip">MySQL</li>
-                        <li class="chip">REST APIs</li>
-                    </ul>
-                    <div class="actions">
-                        <a class="btn btn--solid" href="#work">Selected work →</a>
-                        <a class="btn" href="#contact">Start a conversation</a>
-                        <button class="btn" type="button" disabled title="Résumé coming soon">Résumé · coming
-                            soon</button>
-                    </div>
-                </section>
+                </div>
 
-                <figure class="tile tile--coral portrait a-photo">
+                <figure class="hero-in lg:col-span-4" style="--d:200ms">
                     <img src="img/user-800.jpg" srcset="img/user-480.jpg 480w, img/user-800.jpg 800w"
-                        sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw" width="800" height="800"
-                        alt="Portrait of Jandel L. Escalera" fetchpriority="high" decoding="async">
-                    <figcaption>Calapan City, Oriental Mindoro</figcaption>
+                        sizes="(min-width: 1024px) 28vw, (min-width: 640px) 360px, 80vw" width="800" height="800"
+                        alt="Portrait of Jandel L. Escalera" fetchpriority="high" decoding="async"
+                        class="aspect-square w-full max-w-sm rounded-md border border-line object-cover lg:max-w-none">
                 </figure>
+            </div>
 
-                <!-- ============ PROFILE ============ -->
-                <section class="tile tile--mint a-about" id="profile" aria-labelledby="profile-title">
-                    <p class="tile__kicker">01 · Profile</p>
-                    <h2 class="tile__title" id="profile-title">I build reliable, maintainable software that solves
-                        practical problems, simplifies everyday workflows, and helps people get things done.</h2>
-                    <div class="prose">
-                        <p>I'm a .NET full-stack developer working across the stack — building backend services with
-                            ASP.NET Core, developing web interfaces, designing database-driven applications with SQL
-                            Server and MySQL, and creating cross-platform mobile experiences with .NET MAUI.</p>
-                        <p>My work spans business applications, workflow management systems, public service platforms,
-                            and mobile solutions. I've worked on systems for incident reporting and emergency response,
-                            citizen services, information management, and organizational operations. These experiences
-                            have shaped how I approach software: prioritize reliability, make interfaces intuitive, and
-                            build systems that remain maintainable as needs evolve.</p>
-                        <p>I graduated with a Bachelor of Science in Information Technology from Mindoro State
-                            University (2021–2025) and joined ITDC Systems Development full-time after completing my
-                            internship there.</p>
+            <dl class="mt-16 grid gap-x-8 gap-y-6 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
+                <div><dt class="fact-label">Focus</dt><dd>Backend, APIs and data on the .NET stack</dd></div>
+                <div><dt class="fact-label">Core stack</dt><dd>C#, ASP.NET Core, EF Core, SQL Server</dd></div>
+                <div><dt class="fact-label">Mobile</dt><dd>.NET MAUI, offline-first sync</dd></div>
+                <div><dt class="fact-label">Availability</dt><dd>Open to roles, willing to relocate</dd></div>
+            </dl>
+        </section>
+
+        <!-- ============ SKILLS ============ -->
+        <section id="skills" class="scroll-mt-20 border-t border-line" aria-labelledby="skills-title">
+            <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+                <div class="grid gap-10 lg:grid-cols-12">
+                    <div class="lg:col-span-4">
+                        <h2 id="skills-title" class="h2">Technical skills</h2>
+                        <p class="mt-4 max-w-[38ch] text-muted">Grouped by what I use them for. Depth is on the backend; the rest supports shipping a complete system.</p>
                     </div>
-                </section>
-
-                <section class="tile tile--lilac a-facts" aria-labelledby="facts-title">
-                    <p class="tile__kicker">At a glance</p>
-                    <h2 class="tile__title" id="facts-title">Quick facts</h2>
-                    <dl class="spec spec--rule">
-                        <div><dt>Based</dt><dd>Calapan City, Oriental Mindoro, Philippines</dd></div>
-                        <div><dt>Currently</dt><dd>Software Engineer, ITDC Systems Development</dd></div>
-                        <div><dt>Focus</dt><dd>.NET application development, business systems, public platforms,
-                                cross-platform mobile</dd></div>
-                        <div><dt>Education</dt><dd>BS Information Technology, Mindoro State University, 2021–2025</dd>
+                    <dl class="lg:col-span-8">
+                        <div class="skill-row">
+                            <dt>Backend</dt>
+                            <dd class="tags"><span class="tag">C#</span><span class="tag">ASP.NET Core MVC</span><span class="tag">ASP.NET Core Web API</span><span class="tag">Entity Framework Core</span><span class="tag">LINQ</span><span class="tag">REST APIs</span><span class="tag">SignalR</span><span class="tag">Hangfire</span><span class="tag">Dependency injection</span><span class="tag">Repository / service / unit of work</span><span class="tag">Layered architecture</span></dd>
                         </div>
-                        <div><dt>Certifications</dt><dd>TESDA Programming Java NCIII (Nov 2024)<br>TESDA TWSP —
-                                Certificate of Completion</dd></div>
-                        <div><dt>Languages</dt><dd>Filipino — native fluency<br>English — professional working</dd>
+                        <div class="skill-row">
+                            <dt>Security</dt>
+                            <dd class="tags"><span class="tag">ASP.NET Core Identity</span><span class="tag">JWT</span><span class="tag">Role and permission-based authorization</span><span class="tag">Google OAuth</span><span class="tag">OTP / PIN verification</span><span class="tag">BCrypt</span></dd>
+                        </div>
+                        <div class="skill-row">
+                            <dt>Data</dt>
+                            <dd class="tags"><span class="tag">Microsoft SQL Server</span><span class="tag">MySQL</span><span class="tag">Schema design</span><span class="tag">SSMS</span><span class="tag">MySQL Workbench</span></dd>
+                        </div>
+                        <div class="skill-row">
+                            <dt>Frontend and mobile</dt>
+                            <dd class="tags"><span class="tag">.NET MAUI</span><span class="tag">Razor</span><span class="tag">JavaScript</span><span class="tag">jQuery</span><span class="tag">Bootstrap</span><span class="tag">HTML5</span><span class="tag">CSS3</span></dd>
+                        </div>
+                        <div class="skill-row">
+                            <dt>Integrations and reporting</dt>
+                            <dd class="tags"><span class="tag">SMTP email</span><span class="tag">SMS gateway</span><span class="tag">AWS S3</span><span class="tag">Firebase</span><span class="tag">Serilog</span><span class="tag">QuestPDF</span><span class="tag">ClosedXML</span></dd>
+                        </div>
+                        <div class="skill-row">
+                            <dt>Testing and tools</dt>
+                            <dd class="tags"><span class="tag">xUnit</span><span class="tag">Moq</span><span class="tag">Postman</span><span class="tag">Swagger / OpenAPI</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Visual Studio</span><span class="tag">VS Code</span></dd>
+                        </div>
+                        <div class="skill-row">
+                            <dt>Also</dt>
+                            <dd class="tags"><span class="tag">PHP (CodeIgniter)</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">Agile</span><span class="tag">QA testing</span><span class="tag">Debugging</span><span class="tag">Deployment support</span><span class="tag">Client training</span></dd>
                         </div>
                     </dl>
-                </section>
-
-                <section class="tile a-focus" aria-labelledby="focus-title">
-                    <p class="tile__kicker">Where the work lands</p>
-                    <h2 class="tile__title" id="focus-title">Four areas of focus</h2>
-                    <div class="cols">
-                        <div>
-                            <h3>A · Business &amp; Workflow Systems</h3>
-                            <p>Applications that streamline operations, automate processes, and make complex workflows
-                                easier to manage.</p>
-                        </div>
-                        <div>
-                            <h3>B · Public Service Platforms</h3>
-                            <p>Digital portals and service applications that simplify transactions, requests, and
-                                citizen engagement.</p>
-                        </div>
-                        <div>
-                            <h3>C · Backend &amp; API Development</h3>
-                            <p>Reliable server-side systems, REST APIs, database integrations, and application logic
-                                built for maintainability.</p>
-                        </div>
-                        <div>
-                            <h3>D · Cross-Platform Applications</h3>
-                            <p>Web-connected mobile applications and digital tools that bring essential services across
-                                devices.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ============ SKILLS ============ -->
-                <section class="tile tile--sky a-lang" id="skills" aria-labelledby="sk-lang">
-                    <p class="tile__kicker">02 · Skills — 06</p>
-                    <h2 class="tile__title" id="sk-lang">Programming languages</h2>
-                    <ul class="chips">
-                        <li class="chip">C#</li>
-                        <li class="chip">JavaScript</li>
-                        <li class="chip">PHP</li>
-                        <li class="chip">Java</li>
-                        <li class="chip">Python</li>
-                        <li class="chip">SQL</li>
-                    </ul>
-                </section>
-
-                <section class="tile a-fw" aria-labelledby="sk-fw">
-                    <p class="tile__kicker">Frameworks &amp; technologies — 10</p>
-                    <h2 class="tile__title" id="sk-fw">Frameworks</h2>
-                    <ul class="chips">
-                        <li class="chip">ASP.NET Core MVC</li>
-                        <li class="chip">ASP.NET Core Web API</li>
-                        <li class="chip">.NET MAUI</li>
-                        <li class="chip">CodeIgniter</li>
-                        <li class="chip">Entity Framework Core</li>
-                        <li class="chip">RESTful APIs</li>
-                        <li class="chip">Bootstrap</li>
-                        <li class="chip">jQuery</li>
-                        <li class="chip">HTML5</li>
-                        <li class="chip">CSS3</li>
-                    </ul>
-                </section>
-
-                <section class="tile tile--coral a-data" aria-labelledby="sk-data">
-                    <p class="tile__kicker">Database management — 02</p>
-                    <h2 class="tile__title" id="sk-data">Databases</h2>
-                    <ul class="chips">
-                        <li class="chip">Microsoft SQL Server</li>
-                        <li class="chip">MySQL</li>
-                    </ul>
-                </section>
-
-                <section class="tile a-tools" aria-labelledby="sk-tools">
-                    <p class="tile__kicker">Tools &amp; platforms — 08</p>
-                    <h2 class="tile__title" id="sk-tools">Tools</h2>
-                    <ul class="chips chips--sm">
-                        <li class="chip">Git</li>
-                        <li class="chip">GitHub</li>
-                        <li class="chip">Visual Studio</li>
-                        <li class="chip">VS Code</li>
-                        <li class="chip">Postman</li>
-                        <li class="chip">SSMS</li>
-                        <li class="chip">MySQL Workbench</li>
-                        <li class="chip">Swagger</li>
-                    </ul>
-                </section>
-
-                <section class="tile tile--butter a-other" aria-labelledby="sk-other">
-                    <p class="tile__kicker">Other skills — 08</p>
-                    <h2 class="tile__title" id="sk-other">Craft</h2>
-                    <ul class="chips chips--sm">
-                        <li class="chip">MVC architecture</li>
-                        <li class="chip">LINQ</li>
-                        <li class="chip">Dependency injection</li>
-                        <li class="chip">Authentication &amp; authorization</li>
-                        <li class="chip">QA testing</li>
-                        <li class="chip">Debugging</li>
-                        <li class="chip">Deployment</li>
-                        <li class="chip">Agile development</li>
-                    </ul>
-                </section>
-
-                <section class="tile a-range" aria-labelledby="range-title">
-                    <p class="tile__kicker">How the skills are applied</p>
-                    <h2 class="tile__title" id="range-title">Technical range</h2>
-                    <div class="cols">
-                        <div>
-                            <h3>01 · Backend</h3>
-                            <ul class="chips chips--sm">
-                                <li class="chip">ASP.NET Core MVC &amp; Web API</li>
-                                <li class="chip">MVC application structure</li>
-                                <li class="chip">RESTful API integration</li>
-                                <li class="chip">Business workflow logic</li>
-                                <li class="chip">Reporting &amp; exports</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3>02 · Mobile</h3>
-                            <ul class="chips chips--sm">
-                                <li class="chip">.NET MAUI</li>
-                                <li class="chip">Cross-platform delivery</li>
-                                <li class="chip">API-connected app features</li>
-                                <li class="chip">Android &amp; iOS builds</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3>03 · Data</h3>
-                            <ul class="chips chips--sm">
-                                <li class="chip">Relational schema design</li>
-                                <li class="chip">EF Core modelling &amp; migrations</li>
-                                <li class="chip">Query optimization</li>
-                                <li class="chip">Reporting queries</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3>04 · Frontend</h3>
-                            <ul class="chips chips--sm">
-                                <li class="chip">Razor views</li>
-                                <li class="chip">Bootstrap layouts</li>
-                                <li class="chip">jQuery interactions</li>
-                                <li class="chip">Responsive refinement</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3>05 · Delivery</h3>
-                            <ul class="chips chips--sm">
-                                <li class="chip">Git workflow</li>
-                                <li class="chip">API testing (Postman, Swagger)</li>
-                                <li class="chip">Deployment support</li>
-                                <li class="chip">Client demos &amp; training</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3>06 · QA &amp; performance</h3>
-                            <ul class="chips chips--sm">
-                                <li class="chip">QA testing</li>
-                                <li class="chip">Debugging &amp; troubleshooting</li>
-                                <li class="chip">Performance tuning</li>
-                                <li class="chip">UI/UX refinement</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ============ SELECTED WORK ============ -->
-                <article class="tile tile--lilac a-p1" id="work" aria-labelledby="p1-title">
-                    <p class="tile__kicker">03 · Selected work · ITDC internship</p>
-                    <div class="project__head">
-                        <h2 class="tile__title" id="p1-title">IMS</h2><span class="project__num">01</span>
-                    </div>
-                    <p class="project__sub">Incident Management System</p>
-                    <p>Structured workflow for incident reporting, assignment and resolution. A web-based incident
-                        management platform built during my ITDC internship, handling incident reports through a
-                        structured reporting, assignment, and resolution workflow.</p>
-                    <ul class="chips chips--sm" aria-label="Tech stack">
-                        <li class="chip">ASP.NET Core 9 MVC</li>
-                        <li class="chip">C#</li>
-                        <li class="chip">EF Core</li>
-                        <li class="chip">SQL Server</li>
-                        <li class="chip">SignalR</li>
-                    </ul>
-                    <details class="disclosure">
-                        <summary>More detail</summary>
-                        <dl class="spec">
-                            <div><dt>Role</dt><dd>Incident submission &amp; tracking workflows · Department-based
-                                    assignment · SignalR notifications · Reporting &amp; PDF generation ·
-                                    Authentication &amp; password hashing</dd></div>
-                            <div><dt>Key features</dt><dd>Role-based access (admin, moderator, user) · Incident
-                                    submission, editing &amp; tracking · Department-based assignment &amp; resolution ·
-                                    Real-time notifications via SignalR · Reporting &amp; PDF generation · Activity
-                                    logging · Authentication &amp; password hashing</dd></div>
-                            <div><dt>Stack</dt><dd>ASP.NET Core 9 MVC · C# · Entity Framework Core · SQL Server ·
-                                    SignalR · Bootstrap · Razor Views</dd></div>
-                            <div><dt>Technical focus</dt><dd>Department-based incident assignment driving a
-                                    reporting-to-resolution workflow, with SignalR pushing real-time notifications and
-                                    role-based access separating administrator, moderator and user capabilities.</dd>
-                            </div>
-                        </dl>
-                    </details>
-                </article>
-
-                <article class="tile tile--mint a-p2" aria-labelledby="p2-title">
-                    <p class="tile__kicker">Personal</p>
-                    <div class="project__head">
-                        <h2 class="tile__title" id="p2-title">LoanTayo</h2><span class="project__num">02</span>
-                    </div>
-                    <p class="project__sub">Loan Management System</p>
-                    <p>Loan processing, payments, interest and reporting. A full-stack loan management system for
-                        handling loan processing, payment tracking, interest calculation, and financial reporting with
-                        role-based access control.</p>
-                    <ul class="chips chips--sm" aria-label="Tech stack">
-                        <li class="chip">ASP.NET Core 8 MVC</li>
-                        <li class="chip">C#</li>
-                        <li class="chip">MySQL</li>
-                    </ul>
-                    <details class="disclosure">
-                        <summary>More detail</summary>
-                        <dl class="spec">
-                            <div><dt>Role</dt><dd>Full-stack development · System design · Business logic · Database
-                                    design · UI/UX</dd></div>
-                            <div><dt>Key features</dt><dd>Loan application &amp; approval · Interest calculation ·
-                                    Payment tracking · Role-based access · Reports &amp; analytics</dd></div>
-                            <div><dt>Stack</dt><dd>ASP.NET Core 8 MVC · C# · MySQL</dd></div>
-                            <div><dt>Technical focus</dt><dd>Loan and payment business rules modelled in application
-                                    logic, with role-based access separating borrower, staff and admin views.</dd></div>
-                        </dl>
-                    </details>
-                </article>
-
-                <article class="tile tile--sky a-p3" aria-labelledby="p3-title">
-                    <p class="tile__kicker">Personal</p>
-                    <div class="project__head">
-                        <h2 class="tile__title" id="p3-title">SaveTrack</h2><span class="project__num">03</span>
-                    </div>
-                    <p class="project__sub">Savings Tracker</p>
-                    <p>Wallets, savings goals and milestones with an audit trail. A personal savings tracking web app
-                        for managing wallets, savings goals, milestone progress, and transaction history with secure
-                        authentication and an audit trail.</p>
-                    <ul class="chips chips--sm" aria-label="Tech stack">
-                        <li class="chip">ASP.NET Core 10 MVC</li>
-                        <li class="chip">EF Core</li>
-                        <li class="chip">SQL Server</li>
-                        <li class="chip">Identity</li>
-                        <li class="chip">Serilog</li>
-                    </ul>
-                    <details class="disclosure">
-                        <summary>More detail</summary>
-                        <dl class="spec">
-                            <div><dt>Role</dt><dd>Full-stack development · Layered architecture · EF Core migrations ·
-                                    Serilog logging · Identity auth</dd></div>
-                            <div><dt>Key features</dt><dd>Wallet CRUD · Deposits &amp; withdrawals · Goal-based savings
-                                    · Milestone tracking (25–100%) · Audit trail · Soft delete</dd></div>
-                            <div><dt>Stack</dt><dd>ASP.NET Core 10 MVC · EF Core · SQL Server · ASP.NET Identity ·
-                                    Serilog</dd></div>
-                            <div><dt>Technical focus</dt><dd>Layered architecture with EF Core migrations, Serilog
-                                    logging and ASP.NET Identity authentication, plus soft-delete handling that
-                                    preserves an audit trail.</dd></div>
-                        </dl>
-                    </details>
-                </article>
-
-                <article class="tile tile--coral a-p4" aria-labelledby="p4-title">
-                    <p class="tile__kicker">Capstone</p>
-                    <div class="project__head">
-                        <h2 class="tile__title" id="p4-title">eLIFESURE Mimaropa</h2><span
-                            class="project__num">04</span>
-                    </div>
-                    <p class="project__sub">Insurance and emergency assistance platform</p>
-                    <p>A capstone insurance and emergency assistance platform for the Mimaropa region, providing user
-                        management, reporting, and information management features.</p>
-                    <ul class="chips chips--sm" aria-label="Tech stack">
-                        <li class="chip">PHP CodeIgniter</li>
-                        <li class="chip">MySQL</li>
-                    </ul>
-                    <details class="disclosure">
-                        <summary>More detail</summary>
-                        <dl class="spec">
-                            <div><dt>Role</dt><dd>Full-stack development · User management system · Reporting features ·
-                                    Platform design</dd></div>
-                            <div><dt>Key features</dt><dd>Insurance management · Emergency assistance · User management
-                                    · Reporting · Information management</dd></div>
-                            <div><dt>Stack</dt><dd>PHP CodeIgniter · MySQL</dd></div>
-                            <div><dt>Technical focus</dt><dd>A user and information management platform built as the
-                                    capstone, with separate reporting surfaces for insurance and emergency assistance
-                                    records.</dd></div>
-                        </dl>
-                    </details>
-                </article>
-
-                <!-- ============ EXPERIENCE ============ -->
-                <article class="tile tile--butter job a-j1" id="experience" aria-labelledby="j1-title">
-                    <span class="job__stamp">current</span>
-                    <p class="tile__kicker">04 · Experience</p>
-                    <p class="job__when">May 2025 — Present</p>
-                    <h2 class="tile__title" id="j1-title">Software Engineer</h2>
-                    <p class="job__org">ITDC Systems Development</p>
-                    <ul>
-                        <li>Develop and maintain web and mobile applications with full-stack features.</li>
-                        <li>Build cross-platform .NET MAUI applications integrated with ASP.NET backends via Web API.
-                        </li>
-                        <li>Implement new features, fix bugs, and optimize performance for client projects.</li>
-                        <li>Support deployed systems with client demonstrations, training, and deployment rollouts.
-                        </li>
-                        <li>Collaborate on system design, project planning, and QA testing.</li>
-                    </ul>
-                    <details class="disclosure">
-                        <summary>Systems &amp; stack</summary>
-                        <dl class="spec">
-                            <div><dt>Systems</dt><dd>Enterprise web applications and cross-platform mobile apps,
-                                    including LGU service platforms, an MDRRMO incident-response system, and a city
-                                    kiosk platform delivered for client organizations.</dd></div>
-                            <div><dt>Stack</dt><dd>C# · ASP.NET Core MVC · .NET MAUI · Web API · SQL Server · MySQL ·
-                                    Bootstrap · jQuery · Git</dd></div>
-                        </dl>
-                    </details>
-                </article>
-
-                <article class="tile job a-j2" aria-labelledby="j2-title">
-                    <p class="tile__kicker">Project-based</p>
-                    <p class="job__when">2024 — Present</p>
-                    <h2 class="tile__title" id="j2-title">Freelance Software Developer</h2>
-                    <p class="job__org">Self-Employed</p>
-                    <ul>
-                        <li>Develop full-stack web applications using ASP.NET Core MVC, C#, SQL Server/MySQL, and
-                            JavaScript.</li>
-                        <li>Design RESTful APIs, database structures, authentication, and role-based access control.
-                        </li>
-                        <li>Handle frontend development, debugging, testing, deployment support, and continuous
-                            improvements based on project requirements.</li>
-                    </ul>
-                    <details class="disclosure">
-                        <summary>Stack</summary>
-                        <dl class="spec">
-                            <div><dt>Stack</dt><dd>C# · ASP.NET Core MVC · SQL Server · MySQL · JavaScript</dd></div>
-                        </dl>
-                    </details>
-                </article>
-
-                <article class="tile tile--mint job a-j3" aria-labelledby="j3-title">
-                    <p class="tile__kicker">Internship</p>
-                    <p class="job__when">Feb 2025 — May 2025</p>
-                    <h2 class="tile__title" id="j3-title">Full-Stack Developer Intern</h2>
-                    <p class="job__org">ITDC Systems Development</p>
-                    <ul>
-                        <li>Completed a 3-month internship as a full-stack web and application developer.</li>
-                        <li>Developed an Incident Management System using ASP.NET Core MVC, CSS/Bootstrap, and SSMS.
-                        </li>
-                        <li>Performed QA testing on real-world projects and assisted in debugging.</li>
-                        <li>Received an employment offer and transitioned to full-time at the end of the internship.
-                        </li>
-                    </ul>
-                    <details class="disclosure">
-                        <summary>Systems &amp; stack</summary>
-                        <dl class="spec">
-                            <div><dt>Systems</dt><dd>An incident management system built during the internship, plus QA
-                                    testing and debugging support across live client projects.</dd></div>
-                            <div><dt>Stack</dt><dd>C# · ASP.NET Core MVC · CSS/Bootstrap · SSMS</dd></div>
-                        </dl>
-                    </details>
-                </article>
-
-                <article class="tile tile--lilac job a-edu" aria-labelledby="edu-title">
-                    <p class="tile__kicker">Education</p>
-                    <p class="job__when">2021 — 2025</p>
-                    <h2 class="tile__title" id="edu-title">BS Information Technology — Mindoro State University</h2>
-                    <p>Bachelor of Science in Information Technology, with a foundation in software development and
-                        system architecture. Capstone: eLIFESURE Mimaropa.</p>
-                </article>
-
-                <!-- ============ CONTACT ============ -->
-                <section class="tile tile--coral a-contact" id="contact" aria-labelledby="contact-title">
-                    <p class="tile__kicker">05 · Contact</p>
-                    <h2 class="contact__title" id="contact-title">Let's build something that holds.</h2>
-                    <p class="tile__lede">Open to conversations about enterprise development, LGU digital solutions,
-                        and cross-platform application projects.</p>
-                    <a class="contact__mail" href="mailto:jandeleido@gmail.com">jandeleido@gmail.com</a>
-                    <div class="actions">
-                        <button class="btn btn--solid" id="copy-email" type="button"
-                            data-email="jandeleido@gmail.com"><span class="copy-label">Copy email</span></button>
-                        <a class="btn" href="tel:+639945428697">+63 994 542 8697</a>
-                        <a class="btn" href="https://github.com/Jandelocks" target="_blank" rel="noopener">GitHub
-                            ↗<span class="visually-hidden"> (opens in a new tab)</span></a>
-                        <a class="btn" href="https://www.linkedin.com/in/jandel-l-escalera-445440364" target="_blank"
-                            rel="noopener">LinkedIn ↗<span class="visually-hidden"> (opens in a new
-                                tab)</span></a>
-                        <a class="btn" href="https://www.facebook.com/jandel.escalera.5" target="_blank"
-                            rel="noopener">Facebook ↗<span class="visually-hidden"> (opens in a new tab)</span></a>
-                        <button class="btn" type="button" disabled title="Résumé coming soon">Résumé · coming
-                            soon</button>
-                    </div>
-                    <p class="contact__place">Calapan City, Oriental Mindoro, Philippines / <span
-                            data-clock>--:--</span> PHT</p>
-                    <p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
-                </section>
+                </div>
             </div>
-        </main>
+        </section>
 
-        <footer class="site-footer">
-            <span><img src="img/je-mark.png" alt="" width="26" height="26" loading="lazy" decoding="async">Jandel L.
-                Escalera</span>
-            <span>© <span id="year">2026</span> · Built with HTML, CSS &amp; vanilla JavaScript</span>
-            <a href="#top">Back to top ↑</a>
-        </footer>
-    </div>
+        <!-- ============ PROJECTS ============ -->
+        <section id="projects" class="scroll-mt-20 border-t border-line" aria-labelledby="projects-title">
+            <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+                <div class="grid gap-10 lg:grid-cols-12">
+                    <div class="lg:col-span-4">
+                        <h2 id="projects-title" class="h2">Selected projects</h2>
+                        <p class="mt-4 max-w-[38ch] text-muted">Projects at ITDC Systems Development are team work: each entry lists only what I contributed. Client details and internals are intentionally left out.</p>
+                        <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+                            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+                            <button type="button" class="filter-btn" data-filter="itdc" aria-pressed="false">ITDC team</button>
+                            <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Personal and freelance</button>
+                        </div>
+                        <p class="mt-8 max-w-[38ch] text-sm text-muted">
+                            Projects marked <span class="badge !py-0">AI-assisted</span> were built with AI coding tools. I owned the requirements, architecture, technical decisions, code review, debugging, testing and final validation.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-8" id="project-list">
+
+                        <!-- ITDC team projects -->
+                        <article class="project" data-group="itdc" aria-labelledby="p-hris">
+                            <header>
+                                <h3 id="p-hris">HRIS</h3>
+                                <p class="project-sub">Human Resources and Payroll System</p>
+                                <p class="project-meta">ITDC team project · Jun – Oct 2026</p>
+                            </header>
+                            <div>
+                                <ul class="project-points">
+                                    <li>One of several developers on attendance and payroll: overnight flexible shifts, pay-frequency calculations and statutory deductions, covered by xUnit service tests.</li>
+                                    <li>Added configurable overtime rates, statutory contribution and annual salary reports, and a notification outbox with mobile and web push registration.</li>
+                                </ul>
+                                <p class="tags mt-4"><span class="tag">ASP.NET Core</span><span class="tag">EF Core</span><span class="tag">SQL Server</span><span class="tag">xUnit</span></p>
+                            </div>
+                        </article>
+
+                        <article class="project" data-group="itdc" aria-labelledby="p-pos">
+                            <header>
+                                <h3 id="p-pos">POS System</h3>
+                                <p class="project-sub">PKPOS and PKPOS v2 · restaurant and billiard point of sale</p>
+                                <p class="project-meta">ITDC team project · 2025 – 2026</p>
+                            </header>
+                            <div>
+                                <ul class="project-points">
+                                    <li>Contributed to session, order and payment flows: promo pricing, VAT and session totals, inventory handling; implemented manager approval with OTP verification.</li>
+                                    <li>Fixed shift-end reporting and cash-variance defects; added invoice reprint history, payment report filters, a profit-and-loss card and 58 mm receipt formatting.</li>
+                                </ul>
+                                <p class="tags mt-4"><span class="tag">ASP.NET Core MVC</span><span class="tag">EF Core</span><span class="tag">SQL Server</span></p>
+                            </div>
+                        </article>
+
+                        <article class="project" data-group="itdc" aria-labelledby="p-mba">
+                            <header>
+                                <h3 id="p-mba">MyBelAir</h3>
+                                <p class="project-sub">Barangay citizen services platform</p>
+                                <p class="project-meta">ITDC team project · Sep – Dec 2026</p>
+                                <p class="mt-3"><span class="badge">AI-assisted (partly)</span></p>
+                            </header>
+                            <div>
+                                <ul class="project-points">
+                                    <li>Contributed to the web platform and the .NET MAUI app for citizen requests, issued documents and staff modules: document validation and revocation, request timelines and mobile theming.</li>
+                                    <li>Used AI coding assistance on part of the project while handling requirements analysis, planning, code review, debugging, testing and final validation of my changes; added xUnit tests.</li>
+                                </ul>
+                                <p class="tags mt-4"><span class="tag">ASP.NET Core MVC</span><span class="tag">.NET MAUI</span><span class="tag">SQL Server</span><span class="tag">xUnit</span></p>
+                            </div>
+                        </article>
+
+                        <article class="project" data-group="itdc" aria-labelledby="p-alert">
+                            <header>
+                                <h3 id="p-alert">ALERT Pinamalayan</h3>
+                                <p class="project-sub">MDRRMO emergency response system</p>
+                                <p class="project-meta">ITDC team project</p>
+                            </header>
+                            <div>
+                                <ul class="project-points">
+                                    <li>Contributed to the web platform and the citizen and responder .NET MAUI apps, including web-to-mobile API integration.</li>
+                                    <li>Improved report and OTP endpoints, dynamic siren selection and mobile push-notification handling.</li>
+                                </ul>
+                                <p class="tags mt-4"><span class="tag">ASP.NET Core MVC</span><span class="tag">.NET MAUI</span><span class="tag">SQL Server</span></p>
+                            </div>
+                        </article>
+
+                        <article class="project" data-group="itdc" aria-labelledby="p-kiosk">
+                            <header>
+                                <h3 id="p-kiosk">KioskNeo</h3>
+                                <p class="project-sub">City kiosk management system</p>
+                                <p class="project-meta">ITDC team project</p>
+                            </header>
+                            <div>
+                                <ul class="project-points">
+                                    <li>Enhanced the citizen kiosk portal and admin CMS: roles and permissions, AWS S3 media storage, database backup and restore screens, modular seeding and email-based password reset.</li>
+                                </ul>
+                                <p class="tags mt-4"><span class="tag">ASP.NET Core MVC</span><span class="tag">EF Core</span><span class="tag">SQL Server</span><span class="tag">AWS S3</span></p>
+                            </div>
+                        </article>
+
+                        <!-- Personal and freelance projects -->
+                        <article class="project" data-group="personal" aria-labelledby="p-savetrack">
+                            <header>
+                                <h3 id="p-savetrack">SaveTrack</h3>
+                                <p class="project-sub">Personal finance platform</p>
+                                <p class="project-meta">Personal project · 2026</p>
+                                <p class="mt-3"><span class="badge">AI-assisted</span></p>
+                            </header>
+                            <div>
+                                <ul class="project-points">
+                                    <li>Led requirements, architecture and technical decisions: a layered design with unit of work over a schema-per-module SQL Server database covering wallets, budgets, income, debts, recurring bills, reconciliation and PDF / Excel / CSV reports.</li>
+                                    <li>Designed the REST API for the .NET MAUI Android app (JWT with rotating hashed refresh tokens, Google ID-token validation, ETag sync, idempotent writes, offline SQLite sync) and the security model (lockout, antiforgery, rate limiting, validated uploads, audit logging).</li>
+                                    <li>Reviewed, debugged and validated AI-assisted code; about 200 xUnit tests.</li>
+                                </ul>
+                                <p class="tags mt-4"><span class="tag">ASP.NET Core 10</span><span class="tag">Web API</span><span class="tag">EF Core</span><span class="tag">SQL Server</span><span class="tag">JWT</span><span class="tag">.NET MAUI</span><span class="tag">xUnit</span></p>
+                            </div>
+                        </article>
+
+                        <article class="project" data-group="personal" aria-labelledby="p-queue">
+                            <header>
+                                <h3 id="p-queue">QueueSystem</h3>
+                                <p class="project-sub">Multi-tenant queue management</p>
+                                <p class="project-meta">Personal project · Dec 2026</p>
+                                <p class="mt-3"><span class="badge">AI-assisted</span></p>
+                            </header>
+                            <div>
+                                <ul class="project-points">
+                                    <li>Defined the requirements and architecture for a configurable multi-tenant queue engine: tenant-scoped data access, device-token authentication, idempotent ticket issuance and concurrency-safe call-next using SQL Server row locking.</li>
+                                    <li>Directed an AI coding agent through requirements and prompts I prepared; made the technical decisions, reviewed the code and validated it with about 190 tests, including SQL Server concurrency and tenant-isolation tests.</li>
+                                </ul>
+                                <p class="tags mt-4"><span class="tag">.NET 10</span><span class="tag">EF Core</span><span class="tag">SQL Server</span><span class="tag">SignalR</span><span class="tag">JWT</span><span class="tag">xUnit</span></p>
+                            </div>
+                        </article>
+
+                        <article class="project" data-group="personal" aria-labelledby="p-loan">
+                            <header>
+                                <h3 id="p-loan">LoanTayo</h3>
+                                <p class="project-sub">Loan management system</p>
+                                <p class="project-meta">Freelance · 2025 – 2026</p>
+                            </header>
+                            <div>
+                                <ul class="project-points">
+                                    <li>Built loan, payment and client modules with interest calculation, background overdue detection, PDF output and email notifications.</li>
+                                    <li>Implemented role-based access, BCrypt hashing, activity logs, file uploads and a real-time notification hub.</li>
+                                </ul>
+                                <p class="tags mt-4"><span class="tag">ASP.NET Core MVC</span><span class="tag">EF Core</span><span class="tag">SQL Server</span><span class="tag">SignalR</span></p>
+                            </div>
+                        </article>
+
+                        <article class="project" data-group="personal" aria-labelledby="p-eli">
+                            <header>
+                                <h3 id="p-eli">Elifesure Mimaropa</h3>
+                                <p class="project-sub">Insurance and emergency assistance platform</p>
+                                <p class="project-meta">Academic capstone · 2024 – 2025</p>
+                            </header>
+                            <div>
+                                <ul class="project-points">
+                                    <li>Built role-based modules for admins, agents, clients and applicants, with SMS notifications, maps, charts and reporting.</li>
+                                </ul>
+                                <p class="tags mt-4"><span class="tag">PHP CodeIgniter 4</span><span class="tag">MySQL</span></p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ EXPERIENCE ============ -->
+        <section id="experience" class="scroll-mt-20 border-t border-line" aria-labelledby="experience-title">
+            <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+                <div class="grid gap-10 lg:grid-cols-12">
+                    <div class="lg:col-span-4">
+                        <h2 id="experience-title" class="h2">Experience</h2>
+                    </div>
+                    <div class="lg:col-span-8">
+                        <article class="project">
+                            <header>
+                                <h3>Software Engineer</h3>
+                                <p class="project-sub">ITDC Systems Development</p>
+                                <p class="project-meta">May 2025 – Present</p>
+                            </header>
+                            <ul class="project-points">
+                                <li>Team member on ASP.NET Core, SQL Server and .NET MAUI projects across 20+ team repositories.</li>
+                                <li>Accounting system: payment history with voiding and reversal, approval workflows, tax reports, email templates and permission checks on controller actions.</li>
+                                <li>Contribute service-layer logic, reporting, OTP-based approvals, role and permission management and integrations (email, SMS, AWS S3, Firebase) across the team projects above.</li>
+                                <li>Write xUnit service-level tests; support QA testing, client demonstrations, deployments, production releases, client training and post-deployment support.</li>
+                            </ul>
+                        </article>
+
+                        <article class="project">
+                            <header>
+                                <h3>Full-Stack Software Developer Intern</h3>
+                                <p class="project-sub">ITDC Systems Development</p>
+                                <p class="project-meta">Feb – May 2025</p>
+                            </header>
+                            <ul class="project-points">
+                                <li>Developed an Incident Management System with ASP.NET Core MVC, Bootstrap and SQL Server: role-based access, reCAPTCHA login with BCrypt hashing, session management, SignalR notifications, attachments, charts and PDF reports.</li>
+                                <li>Assisted with QA testing and debugging; received a strong performance evaluation and was hired full-time.</li>
+                            </ul>
+                        </article>
+
+                        <article class="project">
+                            <header>
+                                <h3>Freelance Software Developer</h3>
+                                <p class="project-sub">Self-employed, project-based</p>
+                                <p class="project-meta">2024 – Present</p>
+                            </header>
+                            <ul class="project-points">
+                                <li>Built full-stack web applications (ASP.NET Core MVC, C#, SQL Server, JavaScript), including LoanTayo; designed REST APIs, databases, authentication and role-based access control, and handled testing, deployment support and improvements.</li>
+                            </ul>
+                        </article>
+
+                        <article class="project">
+                            <header>
+                                <h3>BS Information Technology</h3>
+                                <p class="project-sub">Mindoro State University, Calapan Campus</p>
+                                <p class="project-meta">2021 – 2025</p>
+                            </header>
+                            <div>
+                                <ul class="project-points">
+                                    <li>Dean's Lister (4th Year). Capstone: Elifesure Mimaropa.</li>
+                                    <li>TESDA Programming (Java) NC III, November 2024. TESDA Training for Work Scholarship Program (TWSP).</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section id="contact" class="scroll-mt-20 border-t border-line" aria-labelledby="contact-title">
+            <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+                <div class="grid gap-10 lg:grid-cols-12">
+                    <div class="lg:col-span-8">
+                        <h2 id="contact-title" class="text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.03em]">Looking for a backend developer who ships end to end?</h2>
+                        <p class="mt-6 max-w-[58ch] text-muted">I'm open to backend and full-stack .NET roles. References available upon request.</p>
+                        <a class="mt-8 inline-block break-all font-mono text-lg text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent sm:text-2xl" href="mailto:jandeleido@gmail.com">jandeleido@gmail.com</a>
+                        <div class="mt-8 flex flex-wrap gap-3">
+                            <a class="btn btn-primary" href="Resume.pdf" download="Jandel_Escalera_Resume.pdf">
+                                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download Resume
+                            </a>
+                            <button id="copy-email" type="button" class="btn" data-email="jandeleido@gmail.com">
+                                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">Copy email</span>
+                            </button>
+                        </div>
+                        <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+                    </div>
+                    <ul class="grid content-start gap-3 lg:col-span-4">
+                        <li><a class="contact-link" href="tel:+639945428697"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+63 994 542 8697</a></li>
+                        <li><a class="contact-link" href="https://www.linkedin.com/in/jandel-l-escalera-445440364" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a class="contact-link" href="https://github.com/Jandelocks" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-line">
+        <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <p>© <span id="year">2026</span> Jandel L. Escalera · Calapan City, Philippines</p>
+            <p>Built with HTML, Tailwind CSS and vanilla JavaScript</p>
+            <a class="hover:text-accent" href="#top">Back to top</a>
+        </div>
+    </footer>
 
     <script src="main.js"></script>
 </body>
