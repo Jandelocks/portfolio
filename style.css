@@ -337,3 +337,7 @@ tbody tr:hover { background: var(--surface-2); }
 @media print {
     .site-header, .skip-link { display: none; }
 }
+
+/* Docs cards: equal height across the row */
+.docs > li { display: flex; }
+.docs .doc { flex: 1; }
