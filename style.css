@@ -341,3 +341,17 @@ tbody tr:hover { background: var(--surface-2); }
 /* Docs cards: equal height across the row */
 .docs > li { display: flex; }
 .docs .doc { flex: 1; }
+
+/* ---------- Hero portrait ---------- */
+.portrait { margin-top: 2rem; width: 12.5rem; }
+.portrait img {
+    width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+}
+.portrait figcaption { margin-top: .5rem; color: var(--muted); font-size: .75rem; }
+@media (min-width: 1024px) {
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; column-gap: 4rem; align-content: start; }
+    .hero > * { grid-column: 1; }
+    .hero > .portrait { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; width: 100%; align-self: start; }
+    .hero > .facts { grid-column: 1 / -1; }
+}
